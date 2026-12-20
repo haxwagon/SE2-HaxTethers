@@ -1,0 +1,81 @@
+{
+  "$Bundles": {
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97",
+    "Game2": "4.1.1.97"
+  },
+  "$Type": "VRage:Keen.VRage.ContentPipeline.Definitions.PartialDefinitionDiff",
+  "$Value": {
+    "BaseDefinition": "e6bed390-77b4-4a49-b724-29c3809ea805",
+    "PartialDefinitionKind": "Copy",
+    "Manipulator": {
+      "Guid": "1f481bc7-4d9c-879b-889f-fa305aac4aa9",
+      "Model": "{G}e6c9a102-fba8-501f-8862-fc78b0351047",
+      "BuildProgressModels": [
+        {
+          "Key": "c3fa5774-0c30-8df1-92a4-34640bb8ae92",
+          "Value": {
+            "BuildRatioLowerBound": 0,
+            "Model": "{G}e6c9a102-fba8-501f-8862-fc78b0351047",
+            "PartChanges": {
+              "_data": []
+            }
+          }
+        }
+      ],
+      "Dummies": {
+        "$DeltaEncoded": true,
+        "Keys": [
+          "41d87d91-ea4b-41fa-b7a4-e81c97e6e222",
+          "1123f9ac-a973-45c7-8c87-4dfd734e6b4e",
+          "df3e6d54-eb48-4247-a92d-7e3863cc1059",
+          "c460c47d-7d44-4584-a262-3a859ebec4ab",
+          "88cedeeb-002b-49f6-8695-d830894223f6",
+          "d2edfcdb-3271-4708-b201-c5c3cab1299d",
+          "c470b602-85ac-4702-baa7-d4f77355afe5"
+        ],
+        "Changed": [
+          {
+            "Kind": "Insert",
+            "Index": 6,
+            "Value": {
+              "Name": "HaxWinchGrab",
+              "Transform": {
+                "Transform": {
+                  "Position": {
+                    "X": 0.125,
+                    "Y": -0.121,
+                    "Z": -0.017
+                  },
+                  "Orientation": {
+                    "X": 0,
+                    "Y": 0,
+                    "Z": 0,
+                    "W": 1
+                  }
+                },
+                "EulerHint": {
+                  "X": 0,
+                  "Y": 0,
+                  "Z": 0
+                }
+              },
+              "Scale": {
+                "X": 0.31,
+                "Y": 0.32,
+                "Z": 0.26
+              },
+              "Type": "b15d441f-88d0-4722-a377-7adfd75579e7",
+              "SupportingFracture": {
+                "Id": "Fracture_01"
+              }
+            }
+          }
+        ],
+        "Removed": []
+      }
+    },
+    "DefinitionType": "Game2:Keen.Game2.Simulation.WorldObjects.CubeBlocks.Models.BlockModelComponentDefinition",
+    "PriorityOverride": false
+  }
+}

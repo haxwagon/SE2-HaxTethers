@@ -1,0 +1,23 @@
+{
+  "$Bundles": {
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97",
+    "Game2": "4.1.1.97"
+  },
+  "$Type": "VRage:Keen.VRage.ContentPipeline.Definitions.PartialDefinitionDiff",
+  "$Value": {
+    "BaseDefinition": "b50b3494-790f-4c84-b0c0-2fc4a800c8f8",
+    "PartialDefinitionKind": "Copy",
+    "Manipulator": {
+      "Guid": "7b983a0a-2281-8332-9c0f-6ca374a65f12",
+      "UIData": {
+        "Name": "HaxTethers_Guide8Name",
+        "Icon": "{G}5e744fbf-bf89-45c8-be5a-9197529310d6"
+      },
+      "BlockKind": "e2bd2d84-d078-8874-8cfa-c44fe63faf96",
+      "PlacerDefinition": "373a6393-e932-4664-a824-0a6296cd1b95"
+    },
+    "DefinitionType": "Game2:Keen.Game2.Simulation.WorldObjects.CubeBlocks.CubeBlockDefinition",
+    "PriorityOverride": false
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "$Bundles": {
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97",
+    "Game2": "4.1.1.97"
+  },
+  "$Type": "VRage:Keen.VRage.Library.Localization.CultureInfoAssetDefinitionObjectBuilder",
+  "$Value": {
+    "Guid": "803ee63d-04ad-40d0-a41f-40eade0af138",
+    "CultureId": "f59b9226-51d4-4fe7-9479-dfd24c60a387",
+    "Resources": [
+      {
+        "Key": "d7f29ac5-5226-4d72-a032-621e8f3f78a6",
+        "Value": {
+          "ContentId": "HaxTethersLabels",
+          "Asset": "{G}493ce814-2b83-41c2-8d2e-ed9efc1002e1"
+        }
+      }
+    ]
+  }
+}

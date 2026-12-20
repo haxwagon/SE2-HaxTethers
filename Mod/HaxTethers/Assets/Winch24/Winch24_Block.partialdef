@@ -1,0 +1,23 @@
+{
+  "$Bundles": {
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97",
+    "Game2": "4.1.1.97"
+  },
+  "$Type": "VRage:Keen.VRage.ContentPipeline.Definitions.PartialDefinitionDiff",
+  "$Value": {
+    "BaseDefinition": "d8448913-fa87-4da5-bfd1-4bdb1a417db0",
+    "PartialDefinitionKind": "Copy",
+    "Manipulator": {
+      "Guid": "4f1258f4-26aa-8132-9427-63a2af596be2",
+      "UIData": {
+        "Name": "HaxTethers_Winch24Name",
+        "Icon": "{G}ab98258d-d9ed-4601-ac5e-7f5f9c556460"
+      },
+      "BlockKind": "3c517ff8-ff7f-8cb1-b759-5b848ad97353",
+      "PlacerDefinition": "373a6393-e932-4664-a824-0a6296cd1b95"
+    },
+    "DefinitionType": "Game2:Keen.Game2.Simulation.WorldObjects.CubeBlocks.PowerableBlockDefinition",
+    "PriorityOverride": false
+  }
+}

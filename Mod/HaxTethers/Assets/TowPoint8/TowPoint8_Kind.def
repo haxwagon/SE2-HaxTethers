@@ -1,0 +1,20 @@
+{
+  "$Bundles": {
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97",
+    "Game2": "4.1.1.97"
+  },
+  "$Type": "Game2:Keen.Game2.Simulation.StreamedUI.Categories.BlockKindDefinitionObjectBuilder",
+  "$Value": {
+    "Guid": "97df6b25-155b-89ff-aaca-7191084fcd5e",
+    "Name": "HaxTethers_TowPoint8Name",
+    "Description": "HaxTethers_TowPoint8Description",
+    "OrderingPriority": 2,
+    "BlockGroups": [
+      {
+        "Key": "a620201f-5d5f-87dd-adca-02dc71b2741d",
+        "Value": "f4d37d1d-8b71-830a-a750-d6338d10ab57"
+      }
+    ]
+  }
+}

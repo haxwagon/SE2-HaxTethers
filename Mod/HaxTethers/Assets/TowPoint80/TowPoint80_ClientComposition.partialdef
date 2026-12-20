@@ -1,0 +1,51 @@
+{
+  "$Bundles": {
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97"
+  },
+  "$Type": "VRage:Keen.VRage.ContentPipeline.Definitions.PartialDefinitionDiff",
+  "$Value": {
+    "BaseDefinition": "e7f364d8-f670-402c-aab3-5b0552a691a6",
+    "PartialDefinitionKind": "Copy",
+    "Manipulator": {
+      "Guid": "ce21ad9c-7111-5fde-aed9-7f0d507aa79b",
+      "Components": {
+        "$DeltaEncoded": true,
+        "Keys": [
+          "b7bf405c-71aa-46a1-a5ec-4c690f2ab7e3",
+          "e58b8f69-45da-40d4-82b0-f1a82564a53a",
+          "a1687822-b4c2-4bcb-961e-3e44fae3221d",
+          "d358358e-30b3-484a-b8b8-2e5568c7298b",
+          "bc5652a0-1296-4040-adc3-a2b9c35d5afc",
+          "72e2ef60-d699-48a2-9959-4e246eecdacc",
+          "24f8dfe2-6b3f-4764-a9db-6e4383dcae5d",
+          "4f2bc5f9-6a6d-4347-a1eb-5937cbce6727",
+          "a5c6ffb9-0fd1-446f-9cca-55be35350dbc",
+          "7cc3fa45-bb6b-4257-ac47-39c67aad958d",
+          "2f0bdcd9-210a-466c-b820-f92b542a205d",
+          "cc675a8c-a563-4188-821a-21f267a0ff91",
+          "2ad131ce-3177-4617-9531-b746c2e7c32e"
+        ],
+        "Changed": [
+          {
+            "Kind": "Update",
+            "Index": 3,
+            "Value": {
+              "Definition": "061cf54c-4adc-55c0-a5cc-9389d25ccf86"
+            }
+          },
+          {
+            "Kind": "Update",
+            "Index": 7,
+            "Value": {
+              "Definition": "97893228-629f-5ba5-8228-7d127087de41"
+            }
+          }
+        ],
+        "Removed": []
+      }
+    },
+    "DefinitionType": "VRage:Keen.VRage.DCS.Definitions.EntityCompositeDefinition",
+    "PriorityOverride": false
+  }
+}

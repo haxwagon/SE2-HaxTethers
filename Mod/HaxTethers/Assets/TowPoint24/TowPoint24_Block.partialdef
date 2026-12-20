@@ -1,0 +1,23 @@
+{
+  "$Bundles": {
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97",
+    "Game2": "4.1.1.97"
+  },
+  "$Type": "VRage:Keen.VRage.ContentPipeline.Definitions.PartialDefinitionDiff",
+  "$Value": {
+    "BaseDefinition": "d8448913-fa87-4da5-bfd1-4bdb1a417db0",
+    "PartialDefinitionKind": "Copy",
+    "Manipulator": {
+      "Guid": "f7a35ae4-450d-81d4-9ee7-b66e92cbee32",
+      "UIData": {
+        "Name": "HaxTethers_TowPoint24Name",
+        "Icon": "{G}84dc9af2-040a-4033-9e3d-b89aed485cf8"
+      },
+      "BlockKind": "cceecb94-5b31-8b4d-8a72-517faadb2afc",
+      "PlacerDefinition": "373a6393-e932-4664-a824-0a6296cd1b95"
+    },
+    "DefinitionType": "Game2:Keen.Game2.Simulation.WorldObjects.CubeBlocks.PowerableBlockDefinition",
+    "PriorityOverride": false
+  }
+}

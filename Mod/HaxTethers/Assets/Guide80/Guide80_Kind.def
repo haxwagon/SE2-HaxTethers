@@ -1,0 +1,20 @@
+{
+  "$Bundles": {
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97",
+    "Game2": "4.1.1.97"
+  },
+  "$Type": "Game2:Keen.Game2.Simulation.StreamedUI.Categories.BlockKindDefinitionObjectBuilder",
+  "$Value": {
+    "Guid": "ba707d17-3a4c-5efe-8987-6c6813586260",
+    "Name": "HaxTethers_Guide80Name",
+    "Description": "HaxTethers_Guide80Description",
+    "OrderingPriority": 9,
+    "BlockGroups": [
+      {
+        "Key": "621317c7-b434-8e98-a14a-8141fe8fc587",
+        "Value": "f4d37d1d-8b71-830a-a750-d6338d10ab57"
+      }
+    ]
+  }
+}

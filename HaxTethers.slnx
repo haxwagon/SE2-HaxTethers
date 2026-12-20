@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="native/Hax.Tethers/Hax.Tethers.csproj" />
+  <Project Path="native/Hax.Tethers.Checks/Hax.Tethers.Checks.csproj" />
+</Solution>

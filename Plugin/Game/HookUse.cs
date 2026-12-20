@@ -43,12 +43,24 @@ internal static class HookUse
     // the drum or the held end changes state without the user looking away.
     static void Refresh(InteractorEntityComponent __instance)
     {
+        try { RefreshCore(__instance); }
+        catch (Exception failure) { SE2Core.Feature.HookFailed(typeof(HookUse), nameof(Refresh), failure); }
+    }
+
+    static void RefreshCore(InteractorEntityComponent __instance)
+    {
         if(__instance.UseActionAvailable && (occupied==null || !occupied.TryGetTarget(out var old) || old!=__instance))
             occupied=new(__instance);
         if(cached?.GetValue(__instance) is HookAction action)action.UpdateHint();
     }
 
     static void Replace(ref UseAction? __result)
+    {
+        try { ReplaceCore(ref __result); }
+        catch (Exception failure) { SE2Core.Feature.HookFailed(typeof(HookUse), nameof(Replace), failure); }
+    }
+
+    static void ReplaceCore(ref UseAction? __result)
     {
         if(__result is not UseTerminalAction src || src.ModelDummy.Name is not ("HaxWinchGrab" or "HaxTowAttach") ||
             Winch.Identify(src.Entity.TryGet<CubeBlockComponent>()) is not {} part)return;

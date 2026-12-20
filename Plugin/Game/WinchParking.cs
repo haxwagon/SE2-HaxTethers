@@ -33,13 +33,31 @@ internal sealed partial class BlockSection
         component.Entity.TryGet<CubeBlockComponent>() is {} block && Supports(block.Definition.Guid);
     static void InitializeBrake(MechanicalBlockCounterpartAlignmentComponent __instance)
     {
+        try { InitializeBrakeCore(__instance); }
+        catch (Exception failure) { SE2Core.Feature.HookFailed(typeof(BlockSection), nameof(InitializeBrake), failure); }
+    }
+
+    static void InitializeBrakeCore(MechanicalBlockCounterpartAlignmentComponent __instance)
+    {
         if(Drum(__instance))parking!.SetValue(__instance,false);
     }
     static void GuardBrake(MechanicalBlockCounterpartAlignmentComponent __instance,ref bool value)
     {
+        try { GuardBrakeCore(__instance, ref value); }
+        catch (Exception failure) { SE2Core.Feature.HookFailed(typeof(BlockSection), nameof(GuardBrake), failure); }
+    }
+
+    static void GuardBrakeCore(MechanicalBlockCounterpartAlignmentComponent __instance,ref bool value)
+    {
         if(value && Drum(__instance))value=false;
     }
     static bool ShowMember(ObjectInspectorViewModel __instance,MemberReference member)
+    {
+        try { return ShowMemberCore(__instance, member); }
+        catch (Exception failure) { SE2Core.Feature.HookFailed(typeof(BlockSection), nameof(ShowMember), failure); return true; }
+    }
+
+    static bool ShowMemberCore(ObjectInspectorViewModel __instance,MemberReference member)
     {
         if(__instance is not TerminalInspectorViewModel || member.MemberInfo.DeclaringType!=typeof(MechanicalBlockAlignmentDetailModel) ||
             member.MemberInfo.Name!=nameof(MechanicalBlockAlignmentDetailModel.UseForParking))return true;

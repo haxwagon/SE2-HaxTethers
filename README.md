@@ -2,7 +2,7 @@
 
 **Space Engineers 2 · Single-player preview** · [Contribute](CONTRIBUTING.md) · [Report a problem](https://github.com/haxwagon/SE2-HaxTethers/issues) · [MIT license](LICENSE)
 
-[Player guide](Workshop/PlayerGuide.md) · [Steam Workshop draft](Workshop/content-only.bbcode) · [Release checklist](Workshop/Checklist.md)
+[Player guide](Workshop/PlayerGuide.md) · [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3859922570) · [Release checklist](Workshop/Checklist.md)
 
 [Feature roadmap and in-game acceptance checks](ROADMAP.md)
 
@@ -11,6 +11,14 @@ Nine blocks cover tow points, hinged guides and winches for 8 mm, 24 mm and 80 m
 [SDK project](Mod/HaxTethers/HaxTethers.vrgproj) · [Local design gallery](preview.html)
 
 ![Mount sizes](models/Hax-Bases.png)
+
+## Install with Pulsar
+
+1. Subscribe to the [HaxTethers blocks on Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3859922570). Wait for Steam to finish downloading them.
+2. Enable **HaxTethers** in Pulsar Modern once [the catalog submission](https://github.com/StarCpt/PluginHub-SE2/pull/67) is merged. Until then the Workshop download supplies the blocks alone. Developers can use the local build instructions in the README.
+3. Launch through Pulsar and activate the Workshop item under **Edit Settings → Mods** on a copy of your world. Leave any local copy of the same block project disabled. Pulsar supplies the plugin code, so leave off the `-plugins:` argument.
+
+If the plugin reports missing or incomplete blocks, check that Steam finished updating and the item is active in this world, then reload. No placed block is required for this check.
 
 ## What works
 
@@ -91,3 +99,7 @@ Keep project and asset IDs stable. Commit the source assets and their metadata t
 This is a development build for Windows. Use a copy of your world. The SDK project supplies the block content. The companion plugin supplies the live behavior. The [contributor guide](CONTRIBUTING.md) explains how to build and test with a local Pulsar source folder. PluginHub and Workshop publication are separate steps.
 
 Original Hax work is available under the [MIT license](LICENSE). Retain the [Keen prototype notice](licenses/Keen-prototype.txt) for the bundled helpers. External dependencies, the game, the SDK and assets referenced from the game keep their own terms.
+
+## Profile files
+
+For custom key bindings use `%APPDATA%/SpaceEngineers2/HaxTethers/keys.json` or the `HaxTethers` folder under your custom `-appData` path. Copy any existing bindings from your previous plugin folder. The same folder contains `keys.log` and up to five session logs. Input uses Windows APIs. Pulsar allows Windows and Proton. Proton has not been tested.

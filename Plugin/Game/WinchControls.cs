@@ -138,6 +138,12 @@ internal sealed partial class BlockSection
     }
     static void ServerTick(Scene __instance)
     {
+        try { ServerTickCore(__instance); }
+        catch (Exception failure) { SE2Core.Feature.HookFailed(typeof(BlockSection), nameof(ServerTick), failure); }
+    }
+
+    static void ServerTickCore(Scene __instance)
+    {
         var link=Winch.Current;
         if(link==null || link.Server.Scene!=__instance || link.Server.IsUnloading ||
             !__instance.IsCurrentThreadDCS())return;

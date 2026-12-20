@@ -45,6 +45,12 @@ internal static class SurveyLine
 
     internal static void Tick(Scene __instance)
     {
+        try { TickCore(__instance); }
+        catch (Exception failure) { SE2Core.Feature.HookFailed(typeof(SurveyLine), nameof(Tick), failure); }
+    }
+
+    internal static void TickCore(Scene __instance)
+    {
         var server=Sessions.Server;
         if(server==null || server.Scene!=__instance || server.IsUnloading ||
            !__instance.IsCurrentThreadDCS() || server.TryGet<ILoadingPhase>()?.SyncLoading==true)return;

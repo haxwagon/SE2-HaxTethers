@@ -2,6 +2,8 @@ Rig a salvage deck with matching winches, tow points and guides.
 
 This item adds nine hardware blocks. Deploying a line, moving a load and using the tip controls require the separate HaxTethers plugin.
 
+[url=https://github.com/haxwagon/SE2-HaxTethers]HaxTethers plugin and setup guide[/url]
+
 Included with your subscription
 • Choose matching winches, tow points and guides for 8, 24 or 80 mm line.
 • Keep one Hax Tethers group on your toolbar and cycle variants with Ctrl+Shift+mouse wheel.

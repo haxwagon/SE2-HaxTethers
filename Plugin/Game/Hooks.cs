@@ -23,6 +23,12 @@ internal static class Hooks
     // Explicit children must leave the render queue before the engine removes a grid root.
     static void BeforeUnload(Session __instance)
     {
+        try { BeforeUnloadCore(__instance); }
+        catch (Exception failure) { SE2Core.Feature.HookFailed(typeof(Hooks), nameof(BeforeUnload), failure); }
+    }
+
+    static void BeforeUnloadCore(Session __instance)
+    {
         // Dispose cancels the lifetime before the first root leaves the scene.
         if(!__instance.IsUnloading)return;
         lock(Gate){
@@ -35,9 +41,21 @@ internal static class Hooks
     }
     static void BeforeGridRemoval(GridRenderComponent __instance)
     {
+        try { BeforeGridRemovalCore(__instance); }
+        catch (Exception failure) { SE2Core.Feature.HookFailed(typeof(Hooks), nameof(BeforeGridRemoval), failure); }
+    }
+
+    static void BeforeGridRemovalCore(GridRenderComponent __instance)
+    {
         lock(Gate)current?.ReleaseRender(__instance,null);
     }
     static void BeforeBlockRemoval(BlockRenderComponent __instance)
+    {
+        try { BeforeBlockRemovalCore(__instance); }
+        catch (Exception failure) { SE2Core.Feature.HookFailed(typeof(Hooks), nameof(BeforeBlockRemoval), failure); }
+    }
+
+    static void BeforeBlockRemovalCore(BlockRenderComponent __instance)
     {
         lock(Gate)current?.ReleaseRender(null,__instance);
     }
@@ -64,6 +82,7 @@ internal static class Hooks
 
     public static void Tick()
     {
+        BlockContent.Check();
         lock(Gate)
         if(current!=null && (display==null || !display.On || current.Session!=Sessions.Client ||
             current.Server!=Sessions.Server || current.Enabled!=(towing?.On==true)))
@@ -76,6 +95,12 @@ internal static class Hooks
     }
 
     private static void Render(GPSMarkerRenderSessionComponent __instance)
+    {
+        try { RenderCore(__instance); }
+        catch (Exception failure) { SE2Core.Feature.HookFailed(typeof(Hooks), nameof(Render), failure); }
+    }
+
+    private static void RenderCore(GPSMarkerRenderSessionComponent __instance)
     {
         lock(Gate)Draw(__instance);
     }

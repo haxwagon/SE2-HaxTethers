@@ -64,7 +64,13 @@ internal static class WinchToolbar
     });
     static bool IsMagnet(EntityId id)=>Winch.Current is {} link && known.TryGetValue(link,out var map) &&
         map.TryGetValue(id,out var tip) && tip==RopeTip.Magnetic;
-    static void One(ControlPanelEntityViewModel block){
+    static void One(ControlPanelEntityViewModel block)
+    {
+        try { OneCore(block); }
+        catch (Exception failure) { SE2Core.Feature.HookFailed(typeof(WinchToolbar), nameof(One), failure); }
+    }
+
+    static void OneCore(ControlPanelEntityViewModel block){
         single=true;magnetic=IsMagnet(block.Model.EntityId);
     }
     static IEnumerable<EntityId> Members(ControlPanelGroupModel group)
@@ -72,11 +78,29 @@ internal static class WinchToolbar
         foreach(var id in group.BlockIds)yield return id;
         foreach(var child in group.SubGroups)foreach(var id in Members(child))yield return id;
     }
-    static void Group(ControlPanelGroupModel groupModel){
+    static void Group(ControlPanelGroupModel groupModel)
+    {
+        try { GroupCore(groupModel); }
+        catch (Exception failure) { SE2Core.Feature.HookFailed(typeof(WinchToolbar), nameof(Group), failure); }
+    }
+
+    static void GroupCore(ControlPanelGroupModel groupModel){
         single=false;magnetic=Members(groupModel).All(IsMagnet);
     }
-    static void EndEdit(){single=magnetic=false;}
+    static void EndEdit()
+    {
+        try { EndEditCore(); }
+        catch (Exception failure) { SE2Core.Feature.HookFailed(typeof(WinchToolbar), nameof(EndEdit), failure); }
+    }
+
+    static void EndEditCore(){single=magnetic=false;}
     static void Offer(BlockToolsDefinition? tools,EntityCompositeDefinition block,List<IToolbarAction> __result)
+    {
+        try { OfferCore(tools, block, __result); }
+        catch (Exception failure) { SE2Core.Feature.HookFailed(typeof(WinchToolbar), nameof(Offer), failure); }
+    }
+
+    static void OfferCore(BlockToolsDefinition? tools,EntityCompositeDefinition block,List<IToolbarAction> __result)
     {
         if(!composites.Contains(block.Guid))return;
         foreach(var (name,method) in buttons){
@@ -89,11 +113,23 @@ internal static class WinchToolbar
     static bool Own(DetailModelButtonToolbarAction button)=>button.DetailModelType==typeof(WinchButtons).FullName;
     static bool Method(DetailModelButtonToolbarAction __instance,ref MethodInfo? __result)
     {
+        try { return MethodCore(__instance, ref __result); }
+        catch (Exception failure) { SE2Core.Feature.HookFailed(typeof(WinchToolbar), nameof(Method), failure); return true; }
+    }
+
+    static bool MethodCore(DetailModelButtonToolbarAction __instance,ref MethodInfo? __result)
+    {
         if(!Own(__instance))return true;
         __result=buttons.GetValueOrDefault(__instance.MethodName??"");
         return false;
     }
     static bool Run(DetailModelButtonToolbarAction __instance,Entity block,ref bool __result)
+    {
+        try { return RunCore(__instance, block, ref __result); }
+        catch (Exception failure) { SE2Core.Feature.HookFailed(typeof(WinchToolbar), nameof(Run), failure); return true; }
+    }
+
+    static bool RunCore(DetailModelButtonToolbarAction __instance,Entity block,ref bool __result)
     {
         if(!Own(__instance))return true;
         __result=Winch.Current is {} link && block.Scene==link.Server.Scene && block.TryGet<CubeBlockComponent>() is {} drum &&
@@ -105,11 +141,23 @@ internal static class WinchToolbar
     // hold-to-run tool. Picking a stock tool in the editor targets the kind.
     static void BindTool(Entity target,ref IToolbarAction action)
     {
+        try { BindToolCore(target, ref action); }
+        catch (Exception failure) { SE2Core.Feature.HookFailed(typeof(WinchToolbar), nameof(BindTool), failure); }
+    }
+
+    static void BindToolCore(Entity target,ref IToolbarAction action)
+    {
         if(action is DetailModelButtonToolbarAction {MethodName:nameof(WinchButtons.Control)} b && Own(b) &&
            Winch.Identify(target.TryGet<CubeBlockComponent>()) is {Kind:MountKind.Winch})
             action=new PistonBlockToolAction();
     }
     static void Operate(PistonBlockToolComponent __instance,bool active,bool extend)
+    {
+        try { OperateCore(__instance, active, extend); }
+        catch (Exception failure) { SE2Core.Feature.HookFailed(typeof(WinchToolbar), nameof(Operate), failure); }
+    }
+
+    static void OperateCore(PistonBlockToolComponent __instance,bool active,bool extend)
     {
         if(Winch.Current is not {} link || __instance.Entity.Scene!=link.Server.Scene ||
             !link.Server.Scene.IsCurrentThreadDCS())return;

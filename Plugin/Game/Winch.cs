@@ -49,6 +49,7 @@ internal sealed partial class Winch
         [new("04cf7e60-ad5b-887c-8edf-bde69fe0b8cd")]=new(MountKind.TowPoint,LineSpec.Light,new(.125,.008,-.0229)),
         [new("f7a35ae4-450d-81d4-9ee7-b66e92cbee32")]=new(MountKind.TowPoint,LineSpec.Heavy,new(.125,-.1414,-.0943))
     };
+    internal static IEnumerable<Guid> BlockIds => Fittings.Keys.Concat(Guides.Keys);
     internal static Hardware? Identify(CubeBlockComponent? block) =>
         block==null?null:Fittings.GetValueOrDefault(block.Definition.Guid);
     internal enum Target { Standard, Loose, Parked, Native, Surface, Guide }
@@ -217,6 +218,12 @@ internal sealed partial class Winch
 
     internal static void Tick(Scene __instance)
     {
+        try { TickCore(__instance); }
+        catch (Exception failure) { SE2Core.Feature.HookFailed(typeof(Winch), nameof(Tick), failure); }
+    }
+
+    internal static void TickCore(Scene __instance)
+    {
         var link=Volatile.Read(ref active);
         if(link==null || !Live(link) || link.Server.Scene!=__instance || !__instance.IsCurrentThreadDCS())return;
         if(link.Lines.Count==0 && link.ActiveHeads.Count==0 && Volatile.Read(ref link.Pending)==null && Volatile.Read(ref link.Release)==0){
@@ -381,6 +388,8 @@ internal sealed partial class Winch
     // blocks, even when the ray misses the winch collision cell beside the hook.
     internal static CubeBlockComponent? Nearby(Session session,WorldTransform view,List<CubeBlockComponent>? cache)
     {
+        const double drawRange=22;
+        const double gridRange=drawRange+2; // Allow for the swiveling fairlead and parked hook beyond the cells.
         CubeBlockComponent? hit=null;
         double closest=13;
         cache?.Clear();
@@ -388,13 +397,17 @@ internal sealed partial class Winch
         {
             var grid=entity.TryGet<CubeGridComponent>();
             if(grid==null || grid.GridClosing)continue;
+            // Grids start with empty bounds. Keep scanning until a usable box is available.
+            if(BoundingBoxData.TryGetWorldAABB(grid.Data) is { } bounds &&
+                bounds.Size is {X:>0,Y:>0,Z:>0} size && V(size).IsFinite &&
+                bounds.DistanceSquared(view.Position)>gridRange*gridRange)continue;
             foreach(var block in grid.CubeBlockStorage.GetAllCubeBlocks())
             {
                 if(block==null || Identify(block) is not {Kind:MountKind.Winch} part || !Instruments.Valid(session,block) ||
                     block.BuildProgress<1)continue;
                 var p=Parked(block,part);
                 var distance=(p-view.Position).Length();
-                if(distance<22)cache?.Add(block);
+                if(distance<drawRange)cache?.Add(block);
                 if(distance<closest && Hit(view,p)){closest=distance;hit=block;}
             }
         }

@@ -57,7 +57,7 @@ internal sealed partial class Winch
         Guid Definition=default,Vector3D Expected=default);
     internal sealed record Display(string Text,long Until,Vector3D? A=null,Vector3D? B=null,
         double Length=0,double Diameter=0,double Fraction=0,HookMode Mode=HookMode.Attached,
-        Vec[]? Path=null,RopeTip Tip=RopeTip.Hook,Vector3D? Axis=null,double Roll=0,object? Source=null,object? Destination=null);
+        Vec[]? Path=null,RopeTip Tip=RopeTip.Hook,Vector3D? Axis=null,double Roll=0,object? Source=null,object? Destination=null,ColorHSV? Paint=null);
     internal sealed class Link(Session client,Session server)
     {
         public readonly Session Client=client, Server=server;
@@ -599,7 +599,7 @@ internal sealed partial class Winch
         var path=DrawPath(nodes,read.Sample.AtAnchor.Velocity,gravity,loose.Length,diameter,dt);
         string status=!Powered(end.Block)?"Unpowered · brake engaged":blocked?"Rope path blocked · motor stopped":ground!=null?$"Drilling {tips.Depth:P0}":now<noteUntil?note:$"{tips.Tip} · {loose.Mode} · {loose.Length:F1} m";
         reading=new(status,now+700,D(a),D(point),loose.Length,diameter,0,loose.Mode,path,tips.Tip,
-            ground==null?null:-ground.Normal,tips.Depth*Math.Tau*5,end.Block.Entity);
+            ground==null?null:-ground.Normal,tips.Depth*Math.Tau*5,end.Block.Entity,Paint:end.Block.Color);
     }
 
     readonly record struct Reading(GridSample Sample,WorldTransform Pose,RigidBodyMassProperties Mass,RigidBodyData Body);

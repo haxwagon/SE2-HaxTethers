@@ -158,7 +158,7 @@ def build(folder,key,vertices,faces,slots,boxes=None):
     zero=dict(X=0,Y=0,Z=0)
     model=folder/(key+'.model')
     write(model,{'$Bundles':{'System.Runtime':'1.0.0.0','VRage':'4.1.1.97'},'$Type':'VRage:Keen.VRage.ContentPipeline.Models.ModelAssetData','$Value':{
-      'MaterialAssignments':[{'MaterialName':s,'MaterialReference':materials[s]} for s in used],
+      'MaterialAssignments':[{'MaterialName':s,'MaterialReference':materials['PaintedMetalColorable' if key.startswith(('Parked','Loose','Attached')) and s=='PaintedMetalDarker' else s]} for s in used],
       'MaterialStateOverrides':[],'GeometryAssets':[{'AssetReference':ref,'UsedMaterials':used,
           'Transformations':{'Translation':zero,'Rotation':zero,'Scale':1}}],
       'SuggestedModelSize':None,'CollisionShapesAsset':{'AssetReference':collider,'GroupsByFracture':[]}}})

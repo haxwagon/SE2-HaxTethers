@@ -1,3 +1,4 @@
+using Keen.VRage.Render.Materials.Templates;
 using Keen.VRage.Multiplayer.Replications.InProcess;
 using Keen.VRage.Library.Utils;
 using Hax.Tethers;
@@ -28,10 +29,11 @@ internal sealed partial class Instruments
         RelativeTransform pose;
         MeshEffectHandle? highlight;
         int asset=-1;
+        ColorHSV? paint;
         internal bool Used;
         internal V Side;
         internal object? Source;
-        internal void Show(RootEntity parent,RelativeTransform transform,int index,bool lit)
+        internal void Show(RootEntity parent,RelativeTransform transform,int index,bool lit,ColorHSV? color)
         {
             Used=true;
             var contracts=RenderEngineComponent.Instance.RenderContracts;
@@ -47,6 +49,11 @@ internal sealed partial class Instruments
                 asset=index;
             }
             else if(!pose.Equals(in transform))part.UpdateTransform(transform);
+            if(!Nullable.Equals(color,paint)){
+                ColoringCustomData? data=color is {} hsv?new ColoringCustomData{PrimaryColoringHSV=hsv}:null;
+                part.SetEntityCustomData(data);
+                paint=color;
+            }
             pose=transform;
             if(lit && highlight==null)
                 highlight=contracts.GetMeshEffectSystem().CreateHighlight(part,new HighlightProperties(new ColorSRGB(100,225,255),0),null);
@@ -56,7 +63,7 @@ internal sealed partial class Instruments
         {
             highlight?.Dispose();highlight=null;
             if(part.IsValid)part.Dispose();
-            part=default;asset=-1;root=default;
+            part=default;paint=null;asset=-1;root=default;
         }
         internal bool OnGrid(GridRenderComponent grid)=>root.IsValid && root.Id.Equals(grid.RenderRootEntity.Id);
     }
@@ -90,7 +97,7 @@ internal sealed partial class Instruments
             if(!stowed.TryGetValue(block,out var item))stowed.Add(block,item=new());
             int index=9*(int)(match?.Tip??RopeTip.Hook)+(hardware.Size.Diameter>.05?6:hardware.Size.Diameter>.01?3:0);
             item.Show(grid.RenderRootEntity,mounts.TryGetValue(block,out var swivel)?swivel.LeadPose:block.Data.Get<RelativeTransform>(),index,
-                glow is {} p && (Winch.Parked(block,hardware)-p).Length()<.02);
+                glow is {} p && (Winch.Parked(block,hardware)-p).Length()<.02,block.Color);
         }
         foreach(var pair in stowed.Where(p=>!p.Value.Used).ToArray()){
             pair.Value.Dispose();stowed.Remove(pair.Key);
@@ -126,7 +133,7 @@ internal sealed partial class Instruments
                 (float)axis.X,(float)axis.Y,(float)axis.Z,0,0,0,0,1));
             var pose=new RelativeTransform((Vector3)(end-tipOrigin),new Quaternion(q.X,q.Y,q.Z,q.W));
             int index=(int)line.Tip*9+(line.Diameter>.05?6:line.Diameter>.01?3:0)+(line.Mode==HookMode.Attached?2:1);
-            fitting.Show(tipRoot,pose,index,glow is {} p && (p-end).Length()<.02);
+            fitting.Show(tipRoot,pose,index,glow is {} p && (p-end).Length()<.02,line.Paint);
         }
         while(moving.Count>shown){moving[^1].Dispose();moving.RemoveAt(moving.Count-1);}
     }

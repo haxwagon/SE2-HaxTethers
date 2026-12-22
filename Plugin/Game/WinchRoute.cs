@@ -229,6 +229,6 @@ internal sealed partial class Winch
             -WorldTransform.TransformDirection(magnetNormal,hook.Block.Data.GetWorldTransform()):null;
         reading=new($"{tips.Tip} · {mode} · {line.RestLength:F1} m · {line.Load/1000:F1} kN",
             now+700,D(nodes[0]),D(nodes[^1]),line.RestLength,size.Diameter,line.Load/size.BreakLoad,
-            Path:path,Tip:tips.Tip,Axis:axis,Roll:tips.Depth*Math.Tau*5,Source:a.Block.Entity,Destination:hook?.Block.Entity);
+            Path:path,Tip:tips.Tip,Axis:axis,Roll:tips.Depth*Math.Tau*5,Source:a.Block.Entity,Destination:hook?.Block.Entity,Paint:a.Block.Color);
     }
 }

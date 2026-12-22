@@ -14,3 +14,5 @@ Mod/*/*.user*
 Thumbs.db
 
 /HaxTethers.xml
+__pycache__/
+*.pyc

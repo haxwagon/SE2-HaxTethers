@@ -14,6 +14,7 @@ using Keen.VRage.Render.Contracts;
 using Keen.VRage.Render.Data;
 using Keen.VRage.Render.EngineComponents;
 using SE2Core;
+using Keen.VRage.Render.Materials.Templates;
 using Vec=Hax.Tethers.Vector3d;
 
 namespace HaxTethers.Game;
@@ -45,6 +46,7 @@ internal sealed partial class Instruments
         ResourceHandle<ModelAsset> original;
         readonly List<ModelEntity> parts=new();
         RelativeTransform last;
+        ColorHSV? paint;
         internal bool Show(Winch.Head state)
         {
             var component=block.Entity.TryGet<BlockRenderComponent>();
@@ -71,6 +73,11 @@ internal sealed partial class Instruments
             }else if(Pose!=state.Pose || !last.Equals(in parent)){
                 for(int i=0;i<parts.Count;i++)parts[i].UpdateTransform(parent*LocalPart(Rig,state.Pose,i+1));
             }
+            if(!Nullable.Equals(paint,block.Color)){
+                paint=block.Color;
+                ColoringCustomData? color=paint is {} hsv?new ColoringCustomData{PrimaryColoringHSV=hsv}:null;
+                foreach(var part in parts)part.SetEntityCustomData(color);
+            }
             Pose=state.Pose;last=parent;
             LeadPose=parent*LocalPart(Rig,Pose,2);
             return true;
@@ -78,7 +85,7 @@ internal sealed partial class Instruments
         internal void Release(bool restore)
         {
             foreach(var part in parts)if(part.IsValid)part.Dispose();
-            parts.Clear();
+            parts.Clear();paint=null;
             var old=owner;owner=null;Root=default;
             if(restore && old!=null && old.FullRenderModel is {IsValid:true} model && model.Id.Equals(ownerId)){
                 model.UpdateModel(original);

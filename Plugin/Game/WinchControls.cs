@@ -27,15 +27,14 @@ internal sealed partial class BlockSection
         internal volatile Settings? State;
         public volatile string Warning="";
     }
-    sealed record Settings(double Min,double Max,double Goal,RopeTip Tip,bool Auto);
+    sealed record Settings(double Min,double Max,double Goal,RopeTip Tip,bool Auto,bool Locked,int Reel);
     sealed record Request(Winch.Link Link,Selection Item,long Time,DrumAction? Action=null,RopeTip? Tip=null,Settings? Limits=null,int Field=-1);
     static readonly ConcurrentQueue<Request> pendingCommands=new();
     static Selection[]? current;
     Selection[]? panel;
     TextBlock? status,instruction;
-    WrapPanel? magnetic;
-    Button? automatic;
-    readonly List<Button> choices=new();
+    StackPanel? magnetic;
+    Choice? automatic,tips,locks,reel;
     readonly List<SliderControl> sliders=new();
     bool updating;
     Control Create((EntityId Id,Guid Guid)[] blocks)
@@ -51,26 +50,21 @@ internal sealed partial class BlockSection
         void Send(DrumAction? action=null,RopeTip? tip=null,Settings? settings=null,int field=-1)
         {
             if(Matches() && panel==items && Winch.Current is {} link && Instruments.Foreground())
-                foreach(var drum in items)pendingCommands.Enqueue(new(link,drum,Environment.TickCount64,action,tip,settings,field));
+                foreach(var drum in items){
+                    if(drum.State is {} current &&
+                        (tip==current.Tip || action==DrumAction.Lock&&current.Locked || action==DrumAction.Unlock&&!current.Locked ||
+                         action==DrumAction.AutoOn&&current.Auto || action==DrumAction.AutoOff&&!current.Auto))continue;
+                    pendingCommands.Enqueue(new(link,drum,Environment.TickCount64,action,tip,settings,field));
+                }
         }
-        choices.Clear();sliders.Clear();
-        var tips=new WrapPanel();
-        foreach(var tip in Enum.GetValues<RopeTip>()){
-            var button=Command(tip.ToString(),()=>Send(tip:tip));
-            choices.Add(button);tips.Children.Add(button);
-        }
-        body.Children.Add(tips);
+        sliders.Clear();
+        tips=new Choice(body,"Tip",["Hook","Magnetic","Auger"],i=>Send(tip:(RopeTip)i));
         body.Children.Add(instruction=Label("",14));
-        body.Children.Add(magnetic=new WrapPanel{IsVisible=false});
-        magnetic.Children.Add(automatic=Command("Auto-lock off",()=>Send(items.All(i=>i.State?.Auto==true)?DrumAction.AutoOff:DrumAction.AutoOn)));
-        magnetic.Children.Add(Command("Lock",()=>Send(DrumAction.Lock)));
-        magnetic.Children.Add(Command("Unlock",()=>Send(DrumAction.Unlock)));
-        var buttons=new WrapPanel();
-        buttons.Children.Add(Command("Reel in",()=>Send(DrumAction.ReelIn)));
-        buttons.Children.Add(Command("Reel out",()=>Send(DrumAction.ReelOut)));
-        buttons.Children.Add(Command("Stop",()=>Send(DrumAction.Stop)));
-        buttons.Children.Add(Command("Go to length",()=>Send(DrumAction.GoTo)));
-        body.Children.Add(buttons);
+        body.Children.Add(magnetic=new StackPanel{Spacing=5,IsVisible=false});
+        automatic=new Choice(magnetic,"Auto-lock",["On","Off"],i=>Send(i==0?DrumAction.AutoOn:DrumAction.AutoOff));
+        locks=new Choice(magnetic,"Magnet",["Lock","Unlock"],i=>Send(i==0?DrumAction.Lock:DrumAction.Unlock));
+        reel=new Choice(body,"Reel",["In","Stop","Out"],i=>Send(i==0?DrumAction.ReelIn:i==1?DrumAction.Stop:DrumAction.ReelOut));
+        body.Children.Add(Command("Go to length",()=>Send(DrumAction.GoTo)));
         void LengthSlider(string name,int index)
         {
             var caption=Label(name);
@@ -81,6 +75,12 @@ internal sealed partial class BlockSection
                 double value=Math.Max(.15,Math.Round(slider.Value)/10);
                 caption.Text=$"{name}    {value:0.##} m";
                 if(updating || panel!=items || !slider.IsEnabled || item.State is not {} state)return;
+                // Preserve each drum's other limits. Apply the requested field independently.
+                if(items.Length>1){
+                    var requested=index==0?state with{Min=value}:index==1?state with{Max=value}:state with{Goal=value};
+                    Send(settings:requested,field:index);
+                    return;
+                }
                 double Read(int i)=>Math.Max(.15,Math.Round(sliders[i].Value)/10);
                 var min=Read(0);var max=Read(1);
                 if(min>max){if(index==0)min=max;else max=min;}
@@ -89,8 +89,7 @@ internal sealed partial class BlockSection
                 SetSliders(changed);
                 Send(settings:changed,field:index);
             });
-            body.Children.Add(caption);
-            body.Children.Add(slider);
+            TerminalRow.Add(body,caption,slider);
         }
         LengthSlider("Minimum length",0);
         LengthSlider("Maximum payout",1);
@@ -119,9 +118,11 @@ internal sealed partial class BlockSection
         if(item.State is {} state){
             bool mixed=panel.Any(p=>p.State?.Tip!=state.Tip);
             if(!sliders[0].IsEnabled)SetSliders(state);
-            for(int i=0;i<choices.Count;i++)choices[i].IsEnabled=mixed || i!=(int)state.Tip;
+            tips?.Show(Common(panel,i=>i.State is {} s?(int)s.Tip:-1));
             if(magnetic!=null)magnetic.IsVisible=!mixed && state.Tip==RopeTip.Magnetic;
-            if(automatic!=null)automatic.Content=panel.Any(p=>p.State?.Auto!=state.Auto)?"Auto-lock mixed":state.Auto?"Auto-lock on":"Auto-lock off";
+            automatic?.Show(Common(panel,i=>i.State?.Auto==true?0:1));
+            locks?.Show(Common(panel,i=>i.State?.Locked==true?0:1));
+            reel?.Show(Common(panel,i=>i.State?.Reel??-1));
             if(instruction!=null)instruction.Text=mixed?"Mixed tips · stow all lines before changing tips":state.Tip switch{
                 RopeTip.Magnetic=>"Lock to a built grid on contact. Auto-lock can catch a loose pad.",
                 RopeTip.Auger=>"Press F at terrain to drill. Press F at the installed auger to unscrew it.",
@@ -173,7 +174,8 @@ internal sealed partial class BlockSection
         var drive=Winch.Motor(drum);
         var (selected,auto)=Winch.Options(drum);
         WinchToolbar.Publish(link,panel.Id,selected);
-        panel.State=new(drive.Minimum,drive.Maximum,drive.Target,selected,auto);
+        var (locked,reelMode)=Winch.PanelModes(link,drum);
+        panel.State=new(drive.Minimum,drive.Maximum,drive.Target,selected,auto,locked,reelMode);
         var goal=drive.Destination is {} d?$"  →  {d:0.##} m":"";
         panel.Summary=(Winch.Status(link,drum)?.Text??"Stowed")+goal;
         }

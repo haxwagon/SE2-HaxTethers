@@ -103,3 +103,8 @@ Original Hax work is available under the [MIT license](LICENSE). Retain the [Kee
 ## Profile files
 
 For custom key bindings use `%APPDATA%/SpaceEngineers2/HaxTethers/keys.json` or the `HaxTethers` folder under your custom `-appData` path. Copy any existing bindings from your previous plugin folder. The same folder contains `keys.log` and up to five session logs. Input uses Windows APIs. Pulsar allows Windows and Proton. Proton has not been tested.
+
+
+## Control panel groups
+
+Select winches of any size together to choose a tip, run their drums or change one length setting. Each winch keeps its own remaining limits. Lock and auto-lock appear when every selected tip is magnetic. Stow lines before changing tips. Mixed means the selected blocks have different settings. Choose a value to apply it to the group.

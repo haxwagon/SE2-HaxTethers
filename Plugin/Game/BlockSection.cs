@@ -100,11 +100,5 @@ internal sealed partial class BlockSection
     static TextBlock Label(string text,int size=16)=>new(){
         Text=text,FontSize=size,Foreground=Brush.Parse("#DDECF6"),TextWrapping=TextWrapping.Wrap
     };
-    static Button Command(string text,Action run)
-    {
-        var button=new Button{Name="MethodButton",Content=text,Margin=new Thickness(0,2,6,2),MinWidth=92,MinHeight=36,
-            HorizontalContentAlignment=HorizontalAlignment.Center};
-        button.Click+=(_,_)=>Guard(run);
-        return button;
-    }
+    internal static Button Command(string text,Action run)=>TerminalRow.ActionButton(text,run);
 }

@@ -152,6 +152,11 @@ internal sealed partial class Winch
         catch(InvalidOperationException){return false;}
     }
 
+    internal static (bool Locked,int Reel) PanelModes(Link link,CubeBlockComponent block){
+        var w=link.Lines.Find(w=>w.drum?.Block==block);
+        return (w?.Attached==true,w?.Drive.Destination is not {} goal?1:
+            goal<w.Length?0:goal>w.Length?2:1);
+    }
     internal static Display? Status(Link link,CubeBlockComponent block)=>
         link.Lines.Find(w=>w.drum?.Block==block)?.reading;
 
